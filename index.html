@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="GITDATA - Explore GitHub developer profiles and repositories."
+    />
+
+    <title>GITDATA | Developer Explorer</title>
+
+    <link rel="stylesheet" href="./css/output.css" />
+  </head>
+
+  <body class="min-h-screen bg-surface text-white">
+    <!-- Navbar -->
+    <header class="border-b border-white/10">
+      <!-- Navbar -->
+      <nav class="border-b border-[#b7b7b7]/40 bg-[#09347a]">
+        <div
+          class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5"
+        >
+          <a href="#" class="text-2xl font-extrabold tracking-tight text-white">
+            GIT<span class="text-[#f1632a]">DATA</span>
+          </a>
+
+          <div class="flex items-center gap-6">
+            <a
+              href="#features"
+              class="hidden text-sm font-medium text-white transition hover:text-[#f1632a] sm:block"
+            >
+              Features
+            </a>
+
+            <a
+              href="#compare-section"
+              class="hidden text-sm font-medium text-white transition hover:text-[#f1632a] sm:block"
+            >
+              Compare
+            </a>
+
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-white px-4 py-2 text-sm font-semibold text-[#09347a] bg-white transition hover:bg-[#f1632a] hover:text-white"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+      <section class="relative overflow-hidden bg-[#f6f6f5]">
+        <div
+          class="mx-auto flex max-w-5xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-28"
+        >
+          <!-- Badge -->
+          <span
+            class="mb-6 rounded-full border border-[#007dc3]/30 bg-[#3399cc]/10 px-5 py-2 text-sm font-semibold text-[#0169a4]"
+          >
+            GitHub Developer Intelligence
+          </span>
+
+          <!-- Heading -->
+          <h1
+            class="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-[#09347a] sm:text-6xl"
+          >
+            Explore GitHub Developers
+            <span class="text-[#007dc3]"> Like Never Before. </span>
+          </h1>
+
+          <!-- Description -->
+          <p
+            class="mt-6 max-w-2xl text-base leading-8 text-[#464646] sm:text-lg"
+          >
+            Discover developer profiles, explore repositories, analyze coding
+            activity and compare developers — all in one place.
+          </p>
+
+          <!-- Search -->
+          <div class="mt-10 flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+            <input
+              type="text"
+              id="username-input"
+              placeholder="Enter GitHub username..."
+              class="min-w-0 flex-1 rounded-xl border border-[#b7b7b7] bg-white px-5 py-4 text-[#464646] shadow-sm outline-none placeholder:text-[#777777] transition focus:border-[#007dc3] focus:ring-2 focus:ring-[#3399cc]/25"
+            />
+
+            <button
+              id="search-btn"
+              class="rounded-xl bg-[#f1632a] px-7 py-4 font-bold text-white shadow-sm transition hover:bg-[#d94f1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#09347a]"
+            >
+              Explore Profile →
+            </button>
+          </div>
+
+          <p class="mt-4 text-sm text-[#666666]">
+            Try searching for any public GitHub developer.
+          </p>
+        </div>
+      </section>
+      <!-- </main> -->
+
+      <!-- Profile Result -->
+      <section
+        id="profile-result"
+        class="mx-auto hidden max-w-4xl px-4 pb-16 sm:px-6 sm:pb-20"
+      >
+        <div
+          class="overflow-hidden rounded-3xl border border-[#b7b7b7]/50 bg-white shadow-lg"
+        >
+          <!-- Top Accent -->
+          <div
+            class="h-2 bg-gradient-to-r from-[#09347a] via-[#007dc3] to-[#3399cc]"
+          ></div>
+
+          <div class="p-6 sm:p-8">
+            <!-- Profile Information -->
+            <div class="flex flex-col items-center gap-6 sm:flex-row">
+              <img
+                id="avatar"
+                src=""
+                alt="GitHub Avatar"
+                class="h-32 w-32 rounded-2xl border-4 border-[#3399cc]/30 object-cover shadow-md"
+              />
+
+              <div class="min-w-0 flex-1 text-center sm:text-left">
+                <p
+                  class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#007dc3]"
+                >
+                  GitHub Developer
+                </p>
+
+                <h2
+                  id="name"
+                  class="text-2xl font-extrabold tracking-tight text-[#09347a] sm:text-3xl"
+                ></h2>
+
+                <p id="username" class="mt-1 font-medium text-[#007dc3]"></p>
+
+                <p id="bio" class="mt-3 leading-7 text-[#464646]"></p>
+
+                <a
+                  id="github-link"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#0169a4] transition hover:text-[#f1632a]"
+                >
+                  View GitHub Profile
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-8 border-t border-[#b7b7b7]/40"></div>
+
+            <!-- Profile Statistics -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div
+                class="rounded-2xl border border-[#007dc3]/20 bg-[#3399cc]/10 p-5 text-center transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <p class="text-sm font-semibold text-[#464646]">Followers</p>
+                <p
+                  id="followers"
+                  class="mt-2 text-3xl font-extrabold text-[#09347a]"
+                >
+                  0
+                </p>
+                <p class="mt-1 text-xs text-[#666666]">Developer community</p>
+              </div>
+
+              <div
+                class="rounded-2xl border border-[#007dc3]/20 bg-[#3399cc]/10 p-5 text-center transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <p class="text-sm font-semibold text-[#464646]">Following</p>
+                <p
+                  id="following"
+                  class="mt-2 text-3xl font-extrabold text-[#09347a]"
+                >
+                  0
+                </p>
+                <p class="mt-1 text-xs text-[#666666]">Developers followed</p>
+              </div>
+
+              <div
+                class="rounded-2xl border border-[#007dc3]/20 bg-[#3399cc]/10 p-5 text-center transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <p class="text-sm font-semibold text-[#464646]">Repositories</p>
+                <p
+                  id="repos"
+                  class="mt-2 text-3xl font-extrabold text-[#09347a]"
+                >
+                  0
+                </p>
+                <p class="mt-1 text-xs text-[#666666]">Public projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorite Button -->
+        <button
+          id="favorite-btn"
+          class="mt-5 rounded-xl bg-[#f1632a] px-6 py-3 font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#e65320] hover:shadow-md"
+        >
+          ⭐ Add to Favorites
+        </button>
+      </section>
+
+      <!-- Repository Explorer -->
+      <section
+        id="repositories-section"
+        class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-20"
+      >
+        <!-- Section Heading -->
+        <div class="mb-8">
+          <div
+            class="mb-3 inline-flex rounded-full border border-[#007dc3]/20 bg-[#3399cc]/10 px-4 py-2 text-sm font-semibold text-[#0169a4]"
+          >
+            Developer Projects
+          </div>
+
+          <h2 class="text-3xl font-extrabold tracking-tight text-[#09347a]">
+            Public Repositories
+          </h2>
+
+          <p class="mt-2 text-[#666666]">
+            Explore developer projects and repositories.
+          </p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="mb-6 grid gap-4 sm:grid-cols-3">
+          <input
+            type="text"
+            id="repo-search"
+            placeholder="Search repositories..."
+            class="w-full rounded-xl border border-[#b7b7b7]/70 bg-white px-4 py-3 text-[#464646] shadow-sm outline-none transition placeholder:text-[#888888] focus:border-[#007dc3] focus:ring-2 focus:ring-[#3399cc]/20"
+          />
+
+          <select
+            id="language-filter"
+            class="w-full rounded-xl border border-[#b7b7b7]/70 bg-white px-4 py-3 text-[#464646] shadow-sm outline-none transition focus:border-[#007dc3] focus:ring-2 focus:ring-[#3399cc]/20"
+          >
+            <option value="all">All Languages</option>
+          </select>
+
+          <select
+            id="sort-repositories"
+            class="w-full rounded-xl border border-[#b7b7b7]/70 bg-white px-4 py-3 text-[#464646] shadow-sm outline-none transition focus:border-[#007dc3] focus:ring-2 focus:ring-[#3399cc]/20"
+          >
+            <option value="stars">Most Stars</option>
+            <option value="updated">Recently Updated</option>
+            <option value="name">Alphabetical</option>
+          </select>
+        </div>
+
+        <!-- Repository Count -->
+        <div class="mb-5 flex items-center justify-between">
+          <p id="repo-count" class="text-sm font-semibold text-[#0169a4]"></p>
+        </div>
+
+        <!-- Repository Cards -->
+        <div id="repositories-list" class="grid gap-5 sm:grid-cols-2"></div>
+      </section>
+
+      <!-- Developer Analytics -->
+      <section
+        id="analytics-section"
+        class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-20"
+      >
+        <!-- Section Heading -->
+        <div class="mb-8">
+          <div
+            class="mb-3 inline-flex rounded-full border border-[#007dc3]/20 bg-[#3399cc]/10 px-4 py-2 text-sm font-semibold text-[#0169a4]"
+          >
+            Developer Insights
+          </div>
+
+          <h2 class="text-3xl font-extrabold tracking-tight text-[#09347a]">
+            Developer Analytics
+          </h2>
+
+          <p class="mt-2 text-[#666666]">
+            Insights and statistics from public repositories.
+          </p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Total Stars -->
+          <div
+            class="rounded-2xl border border-[#b7b7b7]/50 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f1632a]/10 text-xl"
+            >
+              ⭐
+            </div>
+
+            <p class="text-sm font-semibold text-[#666666]">Total Stars</p>
+
+            <h3
+              id="total-stars"
+              class="mt-3 text-3xl font-extrabold text-[#09347a]"
+            >
+              0
+            </h3>
+          </div>
+
+          <!-- Total Forks -->
+          <div
+            class="rounded-2xl border border-[#b7b7b7]/50 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#3399cc]/15 text-xl"
+            >
+              🍴
+            </div>
+
+            <p class="text-sm font-semibold text-[#666666]">Total Forks</p>
+
+            <h3
+              id="total-forks"
+              class="mt-3 text-3xl font-extrabold text-[#09347a]"
+            >
+              0
+            </h3>
+          </div>
+
+          <!-- Top Language -->
+          <div
+            class="rounded-2xl border border-[#b7b7b7]/50 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#007dc3]/10 text-xl"
+            >
+              💻
+            </div>
+
+            <p class="text-sm font-semibold text-[#666666]">
+              Most Used Language
+            </p>
+
+            <h3
+              id="top-language"
+              class="mt-3 break-words text-xl font-extrabold text-[#09347a]"
+            >
+              N/A
+            </h3>
+          </div>
+
+          <!-- Average Stars -->
+          <div
+            class="rounded-2xl border border-[#b7b7b7]/50 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+            <div
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#09347a]/10 text-xl"
+            >
+              📈
+            </div>
+
+            <p class="text-sm font-semibold text-[#666666]">Average Stars</p>
+
+            <h3
+              id="average-stars"
+              class="mt-3 text-3xl font-extrabold text-[#09347a]"
+            >
+              0
+            </h3>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <!-- Programming Languages Chart -->
+          <div
+            class="rounded-2xl border border-[#b7b7b7]/50 bg-white p-6 shadow-sm"
+          >
+            <div class="mb-6">
+              <h3 class="text-lg font-extrabold text-[#09347a]">
+                Programming Languages
+              </h3>
+
+              <p class="mt-1 text-sm text-[#666666]">
+                Language distribution across repositories.
+              </p>
+            </div>
+
+            <div class="relative mx-auto max-w-sm">
+              <canvas id="language-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Top Repositories Chart -->
+          <div
+            class="rounded-2xl border border-[#b7b7b7]/50 bg-white p-6 shadow-sm"
+          >
+            <div class="mb-6">
+              <h3 class="text-lg font-extrabold text-[#09347a]">
+                Top Repositories by Stars
+              </h3>
+
+              <p class="mt-1 text-sm text-[#666666]">
+                Most popular projects based on stars.
+              </p>
+            </div>
+
+            <div class="relative">
+              <canvas id="stars-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Favorites & Search History Section -->
+      <section
+        id="saved-section"
+        class="mx-auto hidden max-w-5xl px-4 sm:px-6 lg:px-8 pb-20"
+      >
+        <!-- Section Heading -->
+        <div class="mb-10">
+          <div
+            class="mb-3 inline-flex rounded-full border border-[#007dc3]/20 bg-[#3399cc]/10 px-4 py-2 text-sm font-semibold text-[#0169a4]"
+          >
+            Your Collection
+          </div>
+
+          <h2
+            class="mb-2 text-3xl font-extrabold tracking-tight text-[#09347a]"
+          >
+            Saved Profiles
+          </h2>
+
+          <p class="text-[#666666]">
+            Your favorite GitHub developers and recent searches.
+          </p>
+        </div>
+
+        <!-- Favorites -->
+        <div class="mb-12">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-[#09347a]">
+                ⭐ Favorite Profiles
+              </h3>
+              <p class="mt-1 text-sm text-[#666666]">
+                Developers you've bookmarked.
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="favorites-list"
+            class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          ></div>
+
+          <p
+            id="empty-favorites"
+            class="rounded-xl border border-dashed border-[#b7b7b7] bg-white px-5 py-8 text-center text-[#666666]"
+          >
+            No favorite profiles saved yet.
+          </p>
+        </div>
+
+        <!-- Search History -->
+        <div>
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold text-[#09347a]">
+                🕘 Recent Searches
+              </h3>
+              <p class="mt-1 text-sm text-[#666666]">
+                Quickly revisit previously explored developers.
+              </p>
+            </div>
+
+            <button
+              id="clear-history-btn"
+              class="rounded-lg bg-[#f1632a] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#e55520]"
+            >
+              Clear History
+            </button>
+          </div>
+
+          <div id="history-list" class="flex flex-wrap gap-3"></div>
+
+          <p
+            id="empty-history"
+            class="rounded-xl border border-dashed border-[#b7b7b7] bg-white px-5 py-8 text-center text-[#666666]"
+          >
+            No recent searches yet.
+          </p>
+        </div>
+      </section>
+
+      <!-- Developer Comparison Section -->
+      <section
+        id="compare-section"
+        class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-20"
+      >
+        <!-- Section Heading -->
+        <div class="mb-10 text-center">
+          <div
+            class="mb-3 inline-flex rounded-full border border-[#007dc3]/20 bg-[#3399cc]/10 px-4 py-2 text-sm font-semibold text-[#0169a4]"
+          >
+            Side-by-Side Analysis
+          </div>
+
+          <h2
+            class="mb-3 text-3xl font-extrabold tracking-tight text-[#09347a]"
+          >
+            Developer Comparison
+          </h2>
+
+          <p class="text-[#666666]">
+            Compare two GitHub developers side by side.
+          </p>
+        </div>
+
+        <!-- Username Inputs -->
+        <div
+          class="rounded-2xl border border-[#b7b7b7]/60 bg-white p-6 shadow-sm"
+        >
+          <h3 class="mb-5 text-lg font-bold text-[#09347a]">
+            Select Developers
+          </h3>
+
+          <div class="grid gap-4 md:grid-cols-2">
+            <input
+              type="text"
+              id="compare-user-one"
+              placeholder="First GitHub username"
+              class="w-full rounded-xl border border-[#b7b7b7] bg-[#f6f6f5] p-4 text-[#464646] outline-none transition placeholder:text-[#888888] focus:border-[#007dc3] focus:ring-2 focus:ring-[#007dc3]/10"
+            />
+
+            <input
+              type="text"
+              id="compare-user-two"
+              placeholder="Second GitHub username"
+              class="w-full rounded-xl border border-[#b7b7b7] bg-[#f6f6f5] p-4 text-[#464646] outline-none transition placeholder:text-[#888888] focus:border-[#007dc3] focus:ring-2 focus:ring-[#007dc3]/10"
+            />
+          </div>
+
+          <button
+            id="compare-btn"
+            class="mt-5 w-full rounded-xl bg-[#09347a] px-6 py-3.5 font-semibold text-white transition hover:bg-[#0169a4]"
+          >
+            Compare Developers
+          </button>
+        </div>
+
+        <!-- Comparison Results -->
+        <div id="comparison-results" class="mt-10 hidden">
+          <!-- Developer Cards -->
+          <div class="grid gap-6 md:grid-cols-2">
+            <div
+              id="compare-card-one"
+              class="rounded-2xl border border-[#b7b7b7]/60 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            ></div>
+
+            <div
+              id="compare-card-two"
+              class="rounded-2xl border border-[#b7b7b7]/60 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            ></div>
+          </div>
+
+          <!-- Statistics Comparison -->
+          <div
+            class="mt-8 overflow-x-auto rounded-2xl border border-[#b7b7b7]/60 bg-white p-6 shadow-sm"
+          >
+            <div class="mb-6">
+              <h3 class="text-xl font-bold text-[#09347a]">
+                Statistics Comparison
+              </h3>
+
+              <p class="mt-1 text-sm text-[#666666]">
+                Compare important developer statistics.
+              </p>
+            </div>
+
+            <table
+              class="w-full min-w-[450px] text-left text-sm text-[#464646]"
+            >
+              <thead>
+                <tr class="border-b border-[#b7b7b7] text-[#09347a]">
+                  <th class="p-3 font-bold">Metric</th>
+                  <th class="p-3 font-bold">Developer 1</th>
+                  <th class="p-3 font-bold">Developer 2</th>
+                </tr>
+              </thead>
+
+              <tbody id="comparison-stats"></tbody>
+            </table>
+          </div>
+
+          <!-- Comparison Charts -->
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            <div
+              class="rounded-2xl border border-[#b7b7b7]/60 bg-white p-6 shadow-sm"
+            >
+              <h3 class="mb-5 text-lg font-bold text-[#09347a]">
+                Developer Stats Comparison
+              </h3>
+
+              <canvas id="comparison-bar-chart"></canvas>
+            </div>
+
+            <div
+              class="rounded-2xl border border-[#b7b7b7]/60 bg-white p-6 shadow-sm"
+            >
+              <h3 class="mb-5 text-lg font-bold text-[#09347a]">
+                Stars Distribution
+              </h3>
+
+              <canvas id="comparison-doughnut-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section
+        id="features"
+        class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8"
+      >
+        <!-- Heading -->
+        <div class="mb-12 text-center">
+          <div
+            class="mb-3 inline-flex rounded-full border border-[#007dc3]/20 bg-[#3399cc]/10 px-4 py-2 text-sm font-semibold text-[#0169a4]"
+          >
+            Powerful Features
+          </div>
+
+          <h2 class="text-3xl font-extrabold tracking-tight text-[#09347a]">
+            Everything in One Place
+          </h2>
+
+          <p class="mt-3 text-[#666666]">
+            Everything you need to explore and compare GitHub developers.
+          </p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Profile Feature -->
+          <article
+            class="group rounded-2xl border border-[#b7b7b7]/60 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#007dc3] hover:shadow-lg"
+          >
+            <div
+              class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#3399cc]/10 text-3xl transition group-hover:bg-[#09347a]"
+            >
+              <span class="transition group-hover:scale-110">👨‍💻</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-[#09347a]">Developer Profiles</h3>
+
+            <p class="mt-3 leading-7 text-[#666666]">
+              Explore GitHub users and discover their public information,
+              followers, repositories and developer activity.
+            </p>
+          </article>
+
+          <!-- Repository Feature -->
+          <article
+            class="group rounded-2xl border border-[#b7b7b7]/60 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#007dc3] hover:shadow-lg"
+          >
+            <div
+              class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#3399cc]/10 text-3xl transition group-hover:bg-[#09347a]"
+            >
+              <span class="transition group-hover:scale-110">📂</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-[#09347a]">
+              Repository Explorer
+            </h3>
+
+            <p class="mt-3 leading-7 text-[#666666]">
+              Browse repositories, explore stars and forks, filter by
+              programming language and sort projects easily.
+            </p>
+          </article>
+
+          <!-- Analytics Feature -->
+          <article
+            class="group rounded-2xl border border-[#b7b7b7]/60 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#007dc3] hover:shadow-lg"
+          >
+            <div
+              class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#3399cc]/10 text-3xl transition group-hover:bg-[#09347a]"
+            >
+              <span class="transition group-hover:scale-110">📊</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-[#09347a]">
+              Developer Analytics
+            </h3>
+
+            <p class="mt-3 leading-7 text-[#666666]">
+              Understand developer performance through repository statistics,
+              programming languages and interactive charts.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="border-t border-[#b7b7b7]/60 bg-white px-4 py-8 sm:px-6 sm:py-10"
+    >
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row"
+      >
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-2xl font-extrabold tracking-tight text-[#09347a]"
+        >
+          GIT<span class="text-[#007dc3]">DATA</span>
+        </a>
+
+        <!-- Copyright -->
+        <p class="text-center text-sm text-[#666666]">
+          © 2027 GITDATA. Built with ❤️ for developers.
+        </p>
+
+        <!-- Back to Top -->
+        <a
+          href="#"
+          class="rounded-lg bg-[#09347a] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0169a4]"
+        >
+          Back to Top ↑
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="./js/compare.js"></script>
+  </body>
+</html>

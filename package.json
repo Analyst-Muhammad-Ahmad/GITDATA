@@ -1,0 +1,23 @@
+
+{
+  "name": "git-data",
+  "version": "1.0.0",
+  "description": "A professional GitHub Profile Explorer built with JavaScript and Tailwind CSS.",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --minify"
+  },
+  "keywords": [
+    "github",
+    "profile-explorer",
+    "javascript",
+    "tailwindcss"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
