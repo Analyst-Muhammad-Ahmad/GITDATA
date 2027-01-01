@@ -75,7 +75,7 @@ GIT DATA/
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone [YOUR_REPOSITORY_URL](https://analyst-muhammad-ahmad.github.io/GITDATA/)
    ```
 
 2. Open the project folder:
