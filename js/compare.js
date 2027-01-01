@@ -96,6 +96,9 @@ function renderDeveloperCard(container, data) {
 }
 
 function renderComparisonStats(first, second) {
+  const developerOne = first.user.name || first.user.login;
+  const developerTwo = second.user.name || second.user.login;
+
   const metrics = [
     ["Followers", first.user.followers, second.user.followers],
     ["Following", first.user.following, second.user.following],
@@ -104,17 +107,25 @@ function renderComparisonStats(first, second) {
     ["Total Forks", first.totalForks, second.totalForks],
   ];
 
-  statsContainer.innerHTML = metrics
-    .map(
-      ([label, valueOne, valueTwo]) => `
+  statsContainer.innerHTML = `
     <tr class="border-b border-slate-700">
-      <td class="p-3 font-medium text-[#464646]">${label}</td>
-       <td class="p-3">${valueOne}</td>
-        <td class="p-3">${valueTwo}</td>
-      </tr>
-      `,
-    )
-    .join("");
+      <th class="p-3 text-left font-semibold text-[#464646]">Metric</th>
+      <th class="p-3 text-center font-semibold text-[#464646]">${developerOne}</th>
+      <th class="p-3 text-center font-semibold text-[#464646]">${developerTwo}</th>
+    </tr>
+
+    ${metrics
+      .map(
+        ([label, valueOne, valueTwo]) => `
+          <tr class="border-b border-slate-700">
+            <td class="p-3 font-medium text-[#464646]">${label}</td>
+            <td class="p-3 text-center">${valueOne}</td>
+            <td class="p-3 text-center">${valueTwo}</td>
+          </tr>
+        `,
+      )
+      .join("")}
+  `;
 }
 
 function renderComparisonCharts(first, second) {
